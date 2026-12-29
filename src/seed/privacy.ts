@@ -9,7 +9,18 @@ export const PRIVACY_PLACEHOLDER =
 /** Marker of the first (Swiss) generated version, replaced by the German one */
 export const PRIVACY_SWISS_MARKER = 'Massgebend ist das Schweizer Datenschutzgesetz'
 
-export const PRIVACY_VERSION = 'November 2026'
+export const PRIVACY_VERSION = 'Dezember 2026'
+
+export const PRIVACY_BOOKING_HEADING = 'Online-Terminbuchung'
+
+/** Section about the booking calendar; also inserted into existing policies by a migration */
+export function bookingPrivacySection(): RichTextInput[] {
+  return [
+    { h2: PRIVACY_BOOKING_HEADING },
+    'Über unsere Website kannst du online einen Termin anfragen. Dafür verarbeiten wir die Angaben aus dem Buchungsformular: deinen Namen, deine E-Mail-Adresse und Telefonnummer, die Rasse deines Hundes, die gewünschten Leistungen, den Wunschtermin und deine optionale Nachricht. Wir verwenden diese Daten, um deine Anfrage zu prüfen, dir den Termin per E-Mail zu bestätigen oder abzusagen und dich bei Rückfragen zu erreichen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.',
+    'Zum Schutz vor Missbrauch wird deine IP-Adresse kurzzeitig im Arbeitsspeicher des Servers verwendet, um zu viele Anfragen in kurzer Zeit zu begrenzen. Sie wird dabei nicht gespeichert (Art. 6 Abs. 1 lit. f DSGVO). Die Termindaten löschen wir, sobald sie für die Terminabwicklung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.',
+  ]
+}
 
 /**
  * Privacy policy (GDPR, German law) for the website as it is built: hosting, contact form,
@@ -48,6 +59,8 @@ export function privacyPolicy(site: SiteInfo): RichTextInput[] {
     { h2: 'Kontaktformular, E-Mail und Telefon' },
     'Wenn du uns über das Kontaktformular, per E-Mail oder telefonisch kontaktierst, verarbeiten wir die Angaben, die du uns machst (z.B. Name, Kontaktdaten, Angaben zu deinem Hund und deine Nachricht), ausschließlich zur Bearbeitung deiner Anfrage und zur Terminvereinbarung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit deine Anfrage auf einen Termin oder Vertrag abzielt, und im Übrigen unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO).',
     'Wir geben diese Daten nicht ohne deine Einwilligung weiter und löschen sie, sobald deine Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten (z.B. für Rechnungen) entgegenstehen.',
+
+    ...bookingPrivacySection(),
 
     { h2: 'WhatsApp' },
     'Du kannst uns auch über WhatsApp schreiben. Anbieter ist die WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Dabei werden Daten auch von WhatsApp bzw. dem Mutterkonzern Meta Platforms verarbeitet, unter Umständen auch in den USA. Meta ist unter dem EU-US Data Privacy Framework zertifiziert. Die Nutzung ist freiwillig; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Wenn du das nicht möchtest, nutze bitte Telefon, E-Mail oder das Kontaktformular.',

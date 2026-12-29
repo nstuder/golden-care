@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 
 import { seedImages, unsplashUrl, type SeedImageKey } from './images'
+import { bookingBlock, contactFormBlock } from './booking'
 import { privacyPolicy } from './privacy'
 import { richText } from './richText'
 
@@ -289,7 +290,7 @@ export async function seed({
         blockType: 'hero',
         eyebrow: 'Kontakt & Anfahrt',
         heading: 'Wir freuen uns auf euch',
-        text: 'Ruf an, schreib uns auf WhatsApp oder nutze das Formular – wir finden gemeinsam einen passenden Termin.',
+        text: 'Buch deinen Termin direkt online, ruf an oder schreib uns auf WhatsApp – wir freuen uns auf dich und deinen Hund.',
         size: 'compact',
         image: img.heroContact,
       },
@@ -301,13 +302,8 @@ export async function seed({
           'Termine vergeben wir nach Vereinbarung – so haben wir für jeden Hund genügend Zeit.',
         showMapEmbed: true,
       },
-      {
-        blockType: 'formBlock',
-        eyebrow: 'Schreib uns',
-        heading: 'Termin anfragen',
-        intro: 'Erzähl uns kurz von deinem Hund. Wir melden uns mit einem Terminvorschlag.',
-        form: String(form.id),
-      },
+      bookingBlock,
+      { ...contactFormBlock, form: String(form.id) },
     ],
   })
 
@@ -479,7 +475,7 @@ export async function seed({
           {
             question: 'Wie vereinbare ich einen Termin?',
             answer:
-              'Am einfachsten telefonisch, per WhatsApp oder über das Kontaktformular. Bitte sag Termine mindestens 24 Stunden im Voraus ab.',
+              'Am einfachsten online über unseren Buchungskalender – wir bestätigen dir den Termin per E-Mail. Natürlich geht es auch telefonisch, per WhatsApp oder über das Kontaktformular. Bitte sag Termine mindestens 24 Stunden im Voraus ab.',
           },
           {
             question: 'Welche Produkte verwendet ihr?',
@@ -621,7 +617,7 @@ export async function seed({
         { label: 'Galerie', page: gallery },
         { label: 'Kontakt', page: contact },
       ),
-      cta: link({ label: 'Termin vereinbaren', url: '/kontakt#kontaktformular' }),
+      cta: link({ label: 'Termin vereinbaren', url: '/kontakt#termin' }),
       footerLinks: links(
         { label: 'Impressum', page: await pageId(payload, 'impressum') },
         { label: 'Datenschutz', page: await pageId(payload, 'datenschutz') },

@@ -75,7 +75,7 @@ export function ContactForm({
   }
 
   return (
-    <Section tone="tint" id="kontaktformular">
+    <Section tone="light" id="kontaktformular">
       <Container width="narrow" className="flex flex-col gap-10">
         <SectionHeader eyebrow={eyebrow} heading={heading} intro={intro} />
         <div className="rounded-theme bg-white p-6 shadow-lg ring-1 shadow-secondary-900/5 ring-secondary-100 md:p-10">

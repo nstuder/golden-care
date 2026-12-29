@@ -266,6 +266,24 @@ export const FormBlock: Block = {
   ],
 }
 
+export const BookingBlock: Block = {
+  slug: 'booking',
+  interfaceName: 'BookingBlock',
+  labels: { singular: 'Terminbuchung', plural: 'Terminbuchungen' },
+  fields: [
+    ...sectionHeaderFields(),
+    {
+      type: 'ui',
+      name: 'bookingHint',
+      admin: {
+        components: {
+          Field: '@/components/admin/BookingBlockHint#BookingBlockHint',
+        },
+      },
+    },
+  ],
+}
+
 export const pageBlocks: Block[] = [
   HeroBlock,
   RichTextBlock,
@@ -278,4 +296,5 @@ export const pageBlocks: Block[] = [
   CallToActionBlock,
   ContactBlock,
   FormBlock,
+  BookingBlock,
 ]

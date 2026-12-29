@@ -2,6 +2,7 @@ import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical
 
 import { RichText } from '@/components/atoms'
 import {
+  BookingSection,
   CallToAction,
   ContactForm,
   ContactSection,
@@ -162,6 +163,17 @@ function renderBlock(block: PageBlock, context: BlockContext) {
           intro={block.intro}
           site={context.site}
           showMapEmbed={block.showMapEmbed ?? true}
+        />
+      )
+    case 'booking':
+      return (
+        <BookingSection
+          eyebrow={block.eyebrow}
+          heading={block.heading}
+          intro={block.intro}
+          services={context.services.map((s) => ({ id: s.id, title: s.title }))}
+          phone={context.site.phone}
+          email={context.site.email}
         />
       )
     case 'formBlock': {

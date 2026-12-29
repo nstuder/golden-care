@@ -18,7 +18,13 @@ describe('privacyPolicy', () => {
 
   it('covers the services the website uses', () => {
     const policy = text({ name: 'Golden Care' })
-    for (const topic of ['Google Maps', 'Kontaktformular', 'Server-Logfiles', 'Schriftarten']) {
+    for (const topic of [
+      'Google Maps',
+      'Online-Terminbuchung',
+      'Kontaktformular',
+      'Server-Logfiles',
+      'Schriftarten',
+    ]) {
       expect(policy).toContain(topic)
     }
   })

@@ -9,11 +9,13 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+import { Appointments } from './collections/Appointments'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Services } from './collections/Services'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
+import { Booking } from './globals/Booking'
 import { Navigation } from './globals/Navigation'
 import { Settings } from './globals/Settings'
 import { Theme } from './globals/Theme'
@@ -34,7 +36,7 @@ const dirname = path.dirname(filename)
 /** Without SMTP settings Payload logs e-mails to the console instead of sending them. */
 const email = process.env.SMTP_HOST
   ? nodemailerAdapter({
-      defaultFromAddress: process.env.SMTP_FROM || 'noreply@golden-care.ch',
+      defaultFromAddress: process.env.SMTP_FROM || 'noreply@golden-care.de',
       defaultFromName: 'Golden Care',
       transportOptions: {
         host: process.env.SMTP_HOST,
@@ -72,8 +74,8 @@ export default buildConfig({
     supportedLanguages: { de },
     fallbackLanguage: 'de',
   },
-  collections: [Pages, Services, Testimonials, Media, Users],
-  globals: [Settings, Navigation, Theme],
+  collections: [Pages, Services, Testimonials, Media, Appointments, Users],
+  globals: [Settings, Navigation, Theme, Booking],
   cors: [serverURL],
   csrf: [serverURL],
   editor: lexicalEditor(),
@@ -84,6 +86,8 @@ export default buildConfig({
   },
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
+    // Wait for indexes on start; the unique slot index prevents double bookings
+    ensureIndexes: true,
     // Data migrations run automatically when the production server starts
     prodMigrations: migrations,
   }),

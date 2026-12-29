@@ -71,6 +71,7 @@ export interface Config {
     services: Service;
     testimonials: Testimonial;
     media: Media;
+    appointments: Appointment;
     users: User;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -85,6 +86,7 @@ export interface Config {
     services: ServicesSelect<false> | ServicesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    appointments: AppointmentsSelect<false> | AppointmentsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -101,11 +103,13 @@ export interface Config {
     settings: Setting;
     navigation: Navigation;
     theme: Theme;
+    booking: Booking;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     theme: ThemeSelect<false> | ThemeSelect<true>;
+    booking: BookingSelect<false> | BookingSelect<true>;
   };
   locale: null;
   widgets: {
@@ -155,6 +159,7 @@ export interface Page {
         | CallToActionBlock
         | ContactBlock
         | FormBlock
+        | BookingBlock
       )[]
     | null;
   /**
@@ -683,6 +688,46 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BookingBlock".
+ */
+export interface BookingBlock {
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'booking';
+}
+/**
+ * Neue Anfragen haben den Status „Angefragt“ und blockieren den Termin bereits. Bestätigen oder ablehnen: Status ändern und speichern, der Kunde bekommt dann eine E-Mail. Gelöschte oder abgelehnte Termine werden wieder frei.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "appointments".
+ */
+export interface Appointment {
+  id: string;
+  status: 'requested' | 'confirmed' | 'rejected' | 'cancelled';
+  /**
+   * Bei einer Statusänderung (bestätigt, abgelehnt, storniert)
+   */
+  notifyCustomer?: boolean | null;
+  date: string;
+  time: string;
+  name: string;
+  breed: string;
+  email: string;
+  phone: string;
+  services?: (string | Service)[] | null;
+  message?: string | null;
+  title?: string | null;
+  day?: string | null;
+  slot?: string | null;
+  slotLock?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -765,6 +810,10 @@ export interface PayloadLockedDocument {
         value: string | Media;
       } | null)
     | ({
+        relationTo: 'appointments';
+        value: string | Appointment;
+      } | null)
+    | ({
         relationTo: 'users';
         value: string | User;
       } | null)
@@ -838,6 +887,7 @@ export interface PagesSelect<T extends boolean = true> {
         callToAction?: T | CallToActionBlockSelect<T>;
         contact?: T | ContactBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
+        booking?: T | BookingBlockSelect<T>;
       };
   slug?: T;
   meta?:
@@ -1057,6 +1107,17 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BookingBlock_select".
+ */
+export interface BookingBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
@@ -1131,6 +1192,28 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "appointments_select".
+ */
+export interface AppointmentsSelect<T extends boolean = true> {
+  status?: T;
+  notifyCustomer?: T;
+  date?: T;
+  time?: T;
+  name?: T;
+  breed?: T;
+  email?: T;
+  phone?: T;
+  services?: T;
+  message?: T;
+  title?: T;
+  day?: T;
+  slot?: T;
+  slotLock?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1466,6 +1549,47 @@ export interface Theme {
   createdAt?: string | null;
 }
 /**
+ * Wann Kunden online Termine anfragen können. Gesetzliche Feiertage werden automatisch gesperrt.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "booking".
+ */
+export interface Booking {
+  id: string;
+  /**
+   * Ausgeschaltet zeigt die Website statt des Kalenders einen Hinweis, telefonisch oder per E-Mail einen Termin zu vereinbaren.
+   */
+  enabled?: boolean | null;
+  weekdays: ('mo' | 'tu' | 'we' | 'th' | 'fr' | 'sa' | 'su')[];
+  /**
+   * Startzeiten im Format HH:MM, jeweils mit Enter bestätigen. Ein Termin pro Uhrzeit und Tag, gilt für alle buchbaren Wochentage.
+   */
+  times: string[];
+  horizonWeeks: number;
+  /**
+   * 1 = ab morgen buchbar, 0 = auch am selben Tag
+   */
+  leadDays: number;
+  state: 'BW' | 'BY' | 'BE' | 'BB' | 'HB' | 'HH' | 'HE' | 'MV' | 'NI' | 'NW' | 'RP' | 'SL' | 'SN' | 'ST' | 'SH' | 'TH';
+  /**
+   * An diesen Tagen sind keine Onlinebuchungen möglich. Bei einem einzelnen Tag „Bis“ leer lassen.
+   */
+  blocked?:
+    | {
+        from: string;
+        to?: string | null;
+        reason?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hierhin gehen neue Terminanfragen. Leer lassen, um die E-Mail-Adresse aus den Einstellungen zu verwenden.
+   */
+  notifyEmail?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings_select".
  */
@@ -1572,6 +1696,30 @@ export interface ThemeSelect<T extends boolean = true> {
   headingFont?: T;
   radius?: T;
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "booking_select".
+ */
+export interface BookingSelect<T extends boolean = true> {
+  enabled?: T;
+  weekdays?: T;
+  times?: T;
+  horizonWeeks?: T;
+  leadDays?: T;
+  state?: T;
+  blocked?:
+    | T
+    | {
+        from?: T;
+        to?: T;
+        reason?: T;
+        id?: T;
+      };
+  notifyEmail?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

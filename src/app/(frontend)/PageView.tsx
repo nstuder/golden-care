@@ -21,7 +21,9 @@ export async function PageView({ slug = HOME_SLUG }: { slug?: string }) {
   const blockTypes = new Set(page.layout?.map((block) => block.blockType))
   const [{ settings }, services, testimonials] = await Promise.all([
     getSiteGlobals(),
-    blockTypes.has('servicesGrid') ? getServices() : Promise.resolve([]),
+    blockTypes.has('servicesGrid') || blockTypes.has('booking')
+      ? getServices()
+      : Promise.resolve([]),
     blockTypes.has('testimonials') ? getTestimonials() : Promise.resolve([]),
   ])
   const site = toSiteInfo(settings)
